@@ -4,7 +4,7 @@
    - Images/audio: cache-first, so the surprise works fully offline after the first visit.
    - Range requests are answered from cache: iOS Safari asks for audio in byte-ranges and
      breaks if a service worker returns a plain 200 for them. */
-const VERSION = 'birthday-p2-v4';
+const VERSION = 'birthday-p2-v5';
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
