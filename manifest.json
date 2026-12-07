@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Birthday Surprise 💜",
+  "short_name": "Birthday 💜",
+  "description": "A little birthday surprise made with lots of love — 1 January 2027.",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#10091d",
+  "theme_color": "#170d2b",
+  "categories": ["lifestyle", "entertainment"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon-512.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d2b">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Happy Birthday Bhabhi Ji 💜</title>
+  <meta name="description" content="A little surprise made with lots of love."> 
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Happy Birthday Bhabhi Ji 💜 — 1 January 2027">
+  <meta property="og:description" content="Ek pyara sa surprise, sirf aapke liye. Tap karke dekhiye!">
+  <!-- NOTE: WhatsApp/Facebook need an ABSOLUTE url here. After deploying, change og-image.jpg to
+       https://YOUR-DOMAIN/og-image.jpg (same for og:url) so the link preview shows the birthday card. -->
+  <meta property="og:image" content="og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="og-image.jpg">
+
+  <!-- Emoji favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💜%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/jyoti-original.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="advanced.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="sparkle-layer" aria-hidden="true"></div>
+  <div class="celebration-overlay" aria-hidden="true"></div>
+  <canvas class="fireworks-canvas" id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <div class="sound-dock" aria-label="Birthday sound controls">
+    <button class="music-toggle" id="musicToggle" aria-pressed="true" title="Toggle birthday background music">♫ <span>Music on</span></button>
+    <button class="sound-option install-btn" id="installAppBtn" hidden title="Install this surprise as an app">📲 <span>Install app</span></button>
+  </div>
+
+  <main class="app">
+    <div class="topline">
+      <span class="topline-dot"></span>
+      A LITTLE SURPRISE FOR YOU
+      <span class="topline-dot"></span>
+    </div>
+
+    <nav class="progress-dots" id="progressDots" aria-label="Progress">
+      <span class="p-dot active" data-screen="welcome"></span>
+      <span class="p-dot" data-screen="birthdayIntro"></span>
+      <span class="p-dot" data-screen="browser"></span>
+      <span class="p-dot" data-screen="gift"></span>
+      <span class="p-dot" data-screen="shayari"></span>
+      <span class="p-dot" data-screen="letter"></span>
+      <span class="p-dot" data-screen="cake"></span>
+      <span class="p-dot" data-screen="garden"></span>
+      <span class="p-dot" data-screen="wishcard"></span>
+      <span class="p-dot" data-screen="finale"></span>
+    </nav>
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen active" id="welcome">
+      <div class="eyebrow">✨ 🥰 1 जनवरी — एक बेहद ख़ास शख़्स का जन्मदिन! ❤️ ✨</div>
+      <div class="jyoti-photo-wrap">
+        <img class="jyoti-welcome-photo" src="assets/jyoti-original.webp" alt="ज्योति जी की असली तस्वीर">
+      </div>
+      <div class="hero-orbit">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <button class="hero-heart" id="heroHeart" aria-label="A little secret">💜</button>
+        <span class="orbit-emoji e1">🌸</span>
+        <span class="orbit-emoji e2">✨</span>
+        <span class="orbit-emoji e3">🦋</span>
+        <span class="orbit-emoji e4">💗</span>
+      </div>
+      <h1>Happy Birthday<br><span data-name>Bhabhi Ji!</span></h1>
+      <p class="lead">आज का दिन बहुत ख़ास है, क्योंकि इसी दिन दुनिया को आप जैसी प्यारी इंसान मिली थीं! ❤️🥰 ❤️</p>
+      <button class="primary-btn" id="startBtn">🎁 अपना सरप्राइज़ खोलिए! ❤️ <span>→</span></button>
+      <div class="countdown" id="countdown" aria-live="off">
+        <div class="countdown-title" id="countdownTitle">🎂 1 जनवरी 2027 में</div>
+        <div class="countdown-grid">
+          <div><b id="cdDays">--</b><small>दिन</small></div>
+          <div><b id="cdHours">--</b><small>घंटे</small></div>
+          <div><b id="cdMins">--</b><small>मिनट</small></div>
+          <div><b id="cdSecs">--</b><small>सेकंड</small></div>
+        </div>
+      </div>
+      <p class="tiny-note">Made with lots of love, just for you</p>
+    </section>
+
+    <!-- Screen 2: Birthday celebration intro (date + dancing mascot + voice + gift) -->
+    <section class="screen birthday-intro" id="birthdayIntro">
+      <div class="eyebrow">✨ TODAY IS YOUR SPECIAL DAY ✨</div>
+      <div class="intro-date-wrap">
+        <span class="date-spark date-spark-a">✦</span>
+        <span class="date-spark date-spark-b">✧</span>
+        <p class="intro-date-label">A DAY MADE FOR YOU</p>
+        <time class="intro-date" id="birthdayDate"></time>
+      </div>
+      <h2 class="intro-title">It's Celebration Time! <span>💜</span></h2>
+      <div class="birthday-feature-photo-wrap">
+        <img class="birthday-feature-photo" src="assets/jyoti-special-moment.webp" alt="Jyoti Ji with her sister on a special birthday moment">
+      </div>
+      <p class="intro-voice-caption" id="introVoiceCaption">Aapke liye ek chhoti si birthday tune… 🎶</p>
+      <button class="intro-voice-btn" id="playBirthdayVoice" type="button">🎵 Play birthday song again</button>
+      <button class="intro-gift-button" id="introGiftButton" type="button" aria-label="Open the birthday gift and continue">
+        <span class="intro-gift-glow"></span>
+        <span class="intro-gift-lid"></span>
+        <span class="intro-gift-box"><i></i></span>
+        <span class="intro-gift-bow">🎀</span>
+        <span class="intro-gift-spark">✦</span>
+      </button>
+      <p class="intro-gift-hint">Tap the gift box to open your surprise <span>↓</span></p>
+    </section>
+
+    <!-- New interactive browser-style surprise inspired by the reference video -->
+    <section class="screen" id="browser">
+      <div class="eyebrow">💗 A TINY QUESTION BEFORE THE SURPRISE</div>
+      <div class="retro-window">
+        <div class="retro-bar">
+          <span class="retro-dots"><i></i><i></i><i></i></span>
+          <span>😂❤️ जन्मदिन की बहुत-बहुत बधाई हो हमारी प्यारी भाभी जी! 🎂🥳</span>
+          <span class="retro-status">♥ online</span>
+        </div>
+        <div class="retro-content">
+          <div class="retro-sparkle">✦</div>
+          <div class="retro-gift-icon" id="retroGiftIcon">🧸</div>
+          <p class="retro-script">😂❤️ अरे सुनिए जनाब! आपके लिए कुछ बेहद खास बनाया है… 😏🎁 अब इतना भी मत इतराइए, खोलकर देख भी लीजिए! कहीं आपकी तारीफ़ में बनाया हो तो खुद पर शक मत कीजिएगा! क्या आप देखना चाहेंगे 🤣❤️</p>
+          <div class="retro-actions">
+            <button class="retro-yes" id="retroYes">YES! 💖</button>
+            <button class="retro-no" id="retroNo">NO 🙈</button>
+          </div>
+          <p class="retro-foot" id="retroFoot"></p>
+        </div>
+      </div>
+      <button class="primary-btn hidden" id="browserContinue">अरे हाँ भाई हाँ! दिखाओ जल्दी…😂🙈 <span>→</span></button>
+    </section>
+
+    <!-- Screen 2: Gift -->
+    <section class="screen" id="gift">
+      <div class="eyebrow">🎁 SURPRISE NUMBER ONE</div>
+      <h2>A little gift<br>for a lovely person</h2>
+      <p class="section-copy">🎁 इस तोहफ़े पर ज़रा टैप करके तो देखिए भाभी जी… अंदर आपके लिए कुछ ऐसा छिपा है, जिसे देखकर आप मुस्कुराए बिना नहीं रह पाएँगी! 😜❤️😂</p>
+      <button class="gift-button" id="giftButton" aria-label="Open birthday gift">
+        <span class="gift-bow">🎀</span>
+        <span class="gift-box">🎁</span>
+        <span class="gift-glow"></span>
+      </button>
+      <p class="hint" id="giftHint">Tap the gift to unwrap it</p>
+     
+    </section>
+
+    <!-- Separate page: three Reel shayari audios, before the letter -->
+    <section class="screen" id="shayari">
+      <div class="eyebrow">🎙️ AAPKE LIYE KUCHH MAZEDAAR SHAYARIYAN</div>
+      <h2>तीन खास शायरियाँ<br><span>सिर्फ़ आपके लिए! 😂❤️</span></h2>
+      <p class="section-copy">एक-एक करके तीनों आवाज़ें सुनिए। अगली शायरी का बटन मौजूदा आवाज़ पूरी होने पर खुलेगा।</p>
+        <section class="reel-shayari-player" id="reelShayariPlayer" aria-label="Audio shayari player">
+          <div class="reel-player-heading">
+            <span>🎙️</span>
+            <div>
+              <h3>तीन खास शायरियाँ</h3>
+              <p>वीडियो नहीं, सिर्फ़ Reel की आवाज़ सुनिए</p>
+            </div>
+          </div>
+          <div class="reel-shayari-paper">
+            <div class="reel-shayari-count" id="shayariCount">शायरी 1 / 3</div>
+            <h4 id="shayariTitle">पहली शायरी 😂</h4>
+            <p id="shayariTranscript">इस Reel की बोली गई शायरी का सही लिखित रूप जोड़ना बाकी है। फिलहाल नीचे इसकी असली आवाज़ सुन सकते हैं।</p>
+          </div>
+          <audio id="shayariAudio" preload="metadata"></audio>
+          <div class="reel-audio-progress"><span id="shayariProgress"></span></div>
+          <div class="reel-audio-controls">
+            <button type="button" class="secondary-btn" id="shayariPrev" disabled>← पिछली</button>
+            <button type="button" class="primary-btn" id="shayariPlay">▶ सुनें</button>
+            <button type="button" class="secondary-btn" id="shayariReplay">↻ दोबारा</button>
+            <button type="button" class="secondary-btn" id="shayariNext" disabled>अगली →</button>
+          </div>
+          <p class="reel-player-hint" id="shayariPlayerHint">आवाज़ पूरी होने के बाद अगली शायरी का बटन सक्रिय होगा।</p>
+        </section>
+      <button class="primary-btn" id="toLetter">💌 अब चिट्ठी पढ़िए <span>→</span></button>
+    </section>
+
+    <!-- Screen 3: Letter -->
+    <section class="screen" id="letter">
+      <div class="eyebrow">💌 A NOTE FROM THE HEART</div>
+      <h2>A few words<br>for you</h2>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <button class="envelope" id="envelopeBtn" aria-label="Open the letter">
+          <span class="env-back"></span>
+          <span class="env-flap"></span>
+          <span class="env-body"></span>
+          <span class="env-heart">💜</span>
+        </button>
+        <p class="envelope-hint">Tap the envelope to open 💌</p>
+      </div>
+
+      <article class="letter-card hidden" id="letterCard">
+        <div class="letter-hero">
+          <img src="birthday-card-art.webp" alt="Colorful birthday celebration illustration">
+          <div class="letter-hero-title">🎂 Happy Birthday 🎂<span>हमारी प्यारी भाभी जी ❤️</span></div>
+        </div>
+        <div class="letter-stamp">💜</div>
+        <p class="letter-greeting">Dear <span data-name>Bhabhi Ji</span>,</p>
+        <div id="typedLetter" class="letter-text"></div>
+        <p class="letter-sign">With love, always ✨</p>
+
+
+      </article>
+      <button class="primary-btn hidden" id="toCake">🎂 चलिए केक काटते हैं! <span>→</span></button>
+    </section>
+
+    <!-- Screen 5: Interactive cake -->
+    <section class="screen" id="cake">
+      <div class="eyebrow">🎂 THE BIG BIRTHDAY MOMENT</div>
+      <h2>Make a wish,<br> <span data-name>Bhabhi Ji</span>!</h2>
+      <p class="section-copy" id="cakeInstruction">🕯️ पहले ज़रा तीनों मोमबत्तियों को टैप करके बुझाइए भाभी जी… 😜
+
+देखते हैं आपकी फूँक में कितना दम है! या फिर भैया को ही बुलाना पड़ेगा? 🤣😂❤️</p>
+
+      <div class="cake-stage" id="cakeWrap">
+        <div class="cake-sparkle s1">✦</div>
+        <div class="cake-sparkle s2">✧</div>
+        <div class="cake-sparkle s3">✦</div>
+        <div class="candles">
+          <button class="candle" data-candle="0" aria-label="Blow out candle one"><span class="flame">🔥</span><span class="wick"></span><span class="candle-stick"></span></button>
+          <button class="candle" data-candle="1" aria-label="Blow out candle two"><span class="flame">🔥</span><span class="wick"></span><span class="candle-stick"></span></button>
+          <button class="candle" data-candle="2" aria-label="Blow out candle three"><span class="flame">🔥</span><span class="wick"></span><span class="candle-stick"></span></button>
+        </div>
+        <div class="cake">
+          <div class="cake-top">
+            <span class="berry berry-a"></span><span class="berry berry-b"></span><span class="berry berry-c"></span>
+            <span class="cream-dot dot-a"></span><span class="cream-dot dot-b"></span><span class="cream-dot dot-c"></span>
+            <span class="cake-message">Make a wish 💜</span>
+          </div>
+          <div class="icing"></div>
+          <div class="cake-body"><span class="cake-drip drip-a"></span><span class="cake-drip drip-b"></span><span class="cake-drip drip-c"></span></div>
+          <div class="cake-base"></div>
+          <div class="cake-slice" id="cakeSlice"></div>
+        </div>
+        <div class="plate"></div>
+      </div>
+
+      <div class="cake-actions">
+        <button class="secondary-btn" id="micBtn" title="Blow into your microphone to put out candles">ज़ोर से फूँक मारें! 😂</button>
+        <button class="secondary-btn" id="wishBtn">✨ Make a wish</button>
+        <button class="primary-btn" id="cutBtn" disabled>🔪 केक काटिए भाभी जी! 🎂😂</button>
+        <button class="primary-btn hidden" id="celebrateBtn">🎉 Celebrate!</button>
+      </div>
+      <p class="hint" id="cakeHint">Tip: candle par tap karein ya cake par swipe karein.</p>
+    </section>
+
+    <!-- New animated heart-blossom birthday garden -->
+    <section class="screen" id="garden">
+      <div class="eyebrow">🌷 A LITTLE GARDEN, JUST FOR YOU</div>
+      <h2>Watch your wishes<br>come to life</h2>
+      <p class="section-copy">🌸 हर फूल में एक दुआ है—खुशियाँ, प्यार और कामयाबी! ❤️ 💗</p>
+      <div class="birthday-garden" id="birthdayGarden" aria-label="An animated tree with a heart-shaped blossom crown">
+        <div class="garden-glow"></div>
+        <div class="heart-crown" id="heartCrown">
+          <i>🌸</i><i>🌷</i><i>💗</i><i>🌺</i><i>🌸</i><i>🌼</i><i>💮</i><i>🌷</i><i>🌸</i><i>💖</i><i>🌺</i><i>🌸</i><i>🌷</i><i>💗</i><i>🌼</i><i>🌸</i><i>🌺</i><i>💮</i><i>🌷</i><i>🌸</i><i>💖</i>
+        </div>
+        <div class="tree-trunk"><span></span><span></span><span></span></div>
+        <div class="garden-ground"></div>
+        <span class="garden-butterfly butterfly-a">🦋</span>
+        <span class="garden-butterfly butterfly-b">🦋</span>
+        <span class="garden-firefly firefly-a">✦</span>
+        <span class="garden-firefly firefly-b">✧</span>
+      </div>
+      <h2 class="garden-message">Happy Birthday <span data-name>Bhabhi Ji!</span> 💗</h2>
+      <p class="garden-caption">🌸 आपकी ज़िंदगी हज़ारों खूबसूरत पलों से महक उठे! ❤️</p>
+      <button class="primary-btn" id="gardenContinue">🎉 अब देखिए ज़बरदस्त धमाका! 😍 <span>→</span></button>
+    </section>
+
+    <!-- NEW: Wish card maker — canvas card, download / share -->
+    <section class="screen" id="wishcard">
+      <div class="eyebrow">✨ 1 JANUARY 2027 · NAYA SAAL, NAYI WISH</div>
+      <h2>अपनी 2027 की<br><span>विश कार्ड बनाइए</span></h2>
+      <p class="section-copy">कोई एक विश लिखिए या नीचे से चुन लीजिए, फिर अपना कार्ड सेव करके स्टेटस पर लगाइए! 💌</p>
+
+      <div class="wc-wrap">
+        <div class="wc-preview"><canvas id="wcCanvas" width="1080" height="1350" role="img" aria-label="आपका बनाया हुआ जन्मदिन विश कार्ड"></canvas></div>
+        <div class="wc-panel">
+          <label class="wc-label" for="wcText">आपकी विश <em id="wcCount">0/140</em></label>
+          <textarea id="wcText" maxlength="140" rows="3" placeholder="जैसे: इस साल ख़ूब हँसी, सेहत और सफलता मिले…"></textarea>
+          <div class="wc-chips" id="wcChips" aria-label="विश के सुझाव"></div>
+          <div class="wc-row">
+            <div class="wc-themes" id="wcThemes" role="radiogroup" aria-label="कार्ड का रंग">
+              <button type="button" class="wc-theme active" data-theme="violet" role="radio" aria-checked="true" aria-label="Violet"></button>
+              <button type="button" class="wc-theme" data-theme="rose" role="radio" aria-checked="false" aria-label="Rose"></button>
+              <button type="button" class="wc-theme" data-theme="gold" role="radio" aria-checked="false" aria-label="Gold"></button>
+              <button type="button" class="wc-theme" data-theme="aqua" role="radio" aria-checked="false" aria-label="Aqua"></button>
+            </div>
+            <label class="wc-check"><input type="checkbox" id="wcPhoto" checked> फोटो</label>
+          </div>
+          <div class="wc-actions">
+            <button type="button" class="primary-btn" id="wcDownload">⬇ कार्ड सेव करें</button>
+            <button type="button" class="secondary-btn" id="wcShare">📤 शेयर</button>
+          </div>
+        </div>
+      </div>
+      <button class="primary-btn" id="wishcardContinue">🎆 अब असली धमाका देखिए! <span>→</span></button>
+    </section>
+
+    <!-- Screen 7: Finale -->
+    <section class="screen" id="finale">
+      <div class="finale-icon">🎉</div>
+      <div class="eyebrow">🥳 आज का दिन सिर्फ़ आपके नाम! ❤️</div>
+      <h1>Happy Birthday<br><span data-name>Bhabhi Ji!</span></h1>
+      <p class="lead">❤️ आपकी ज़िंदगी खुशियों, अच्छी सेहत, ढेर सारे प्यार और सरप्राइज़ से भरी रहे। आप हमेशा यूँ ही मुस्कुराती रहें! 🌸🥰 💖</p>
+
+      <div class="finale-date-badge"><span>🎂</span> <time datetime="2027-01-01">1 January 2027 · शुक्रवार</time></div>
+      <p class="next-bday" id="nextBday" aria-live="polite"></p>
+
+      <div class="balloon-game" id="balloonGame">
+        <p class="balloon-hint" id="balloonHint">🎈🎈 छोटे-छोटे विशेज़ के लिए गुब्बारे फोड़िए! ❤️</p>
+        <div class="balloons-row" id="balloonsRow">
+          <button class="balloon" data-wish="Aapki har wish poori ho! 🌟" aria-label="Pop balloon one">🎈</button>
+          <button class="balloon balloon-2" data-wish="Aapki smile kabhi kam na ho! 😊" aria-label="Pop balloon two">🎈</button>
+          <button class="balloon balloon-3" data-wish="Aapko duniya ki saari khushiyan milein! 💜" aria-label="Pop balloon three">🎈</button>
+        </div>
+      </div>
+
+      <div class="finale-actions">
+        <button class="secondary-btn" id="shareBtn">📤 Share this surprise</button>
+        <button class="secondary-btn" id="replayBtn">↻ Replay surprise</button>
+      </div>
+    </section>
+
+    <footer class="personalized-footer">
+      <img class="footer-profile-photo" src="assets/rvroy.png" alt="Jyoti Ji profile photo">
+      <span> <span></span>  <span data-name></span></span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script src="advanced.js"></script>
+</body>
+</html>
