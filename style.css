@@ -194,7 +194,7 @@ footer span { color: var(--pink); }
 .sound-dock { position: fixed; z-index: 40; top: calc(14px + var(--safe-top, 0px)); right: calc(14px + var(--safe-right, 0px)); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: min(94vw, 440px); }
 .music-toggle span, .sound-option span { font-size: 10px; margin-left: 4px; }
 .sound-option { border: 1px solid #ffffff30; border-radius: 999px; padding: 9px 11px; color: #fff; background: #29183bcc; backdrop-filter: blur(12px); cursor: pointer; font-size: 12px; }
-.sound-option.active { color: #31142e; background: linear-gradient(110deg,#ffb0d9,#c7a7ff); }
+.sound-option.active { color: #31142e; background: linear-gradient(110deg,#f6bad9,#c7a7ff); }
 .music-toggle.playing { color: #31142e; background: linear-gradient(110deg,#ffb0d9,#c7a7ff); }
 .upload-row { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .upload-photos {
@@ -847,4 +847,37 @@ button,.upload-photos{min-height:44px;touch-action:manipulation}.music-toggle,.s
   .footer-profile-photo { width: 27px; height: 27px; flex-basis: 27px; }
   .personalized-footer { gap: 6px; }
   .personalized-footer > span { letter-spacing: 1px; font-size: 8px; }
+}
+
+
+
+/* Music button - circular floating style */
+.sound-dock {
+  position: fixed !important;
+  top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+  right: calc(14px + env(safe-area-inset-right, 0px)) !important;
+  left: auto !important;
+  transform: none !important;
+  width: auto !important;
+  max-width: none !important;
+  display: flex !important;
+  z-index: 1000;
+}
+
+.music-toggle {
+  width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px !important;
+  border: 1px solid #ffffff70;
+  box-shadow: 0 4px 16px #0004;
+}
+
+.music-toggle span {
+  display: none !important;
 }
