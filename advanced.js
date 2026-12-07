@@ -303,7 +303,8 @@
       gold:   { bg1: "#4a3410", bg2: "#140d05", accent: "#ffd27a", soft: "#fff1cc", glow: "#ffb347" },
       aqua:   { bg1: "#0f4a5c", bg2: "#06141c", accent: "#8be9ff", soft: "#dcf8ff", glow: "#4fd1c5" },
     };
-    const DEFAULT_TEXT = "2027 मेरे लिए खुशियों, अच्छी सेहत और ढेर सारे प्यार का साल हो! ✨";
+    const DEFAULT_TEXT =
+  "प्यारी ज्योति भाभी जी, आपकी जिंदगी खुशियों, अच्छे स्वास्थ्य, प्यार और खूबसूरत यादों से भरी रहे! आपके हर सपने को नई उड़ान मिले! ❤️";
     const SERIF = `"Playfair Display", Georgia, "Noto Serif Devanagari", serif`;
     const SANS = `"DM Sans", "Noto Sans Devanagari", "Mukta", "Nirmala UI", "Mangal", system-ui, sans-serif`;
 

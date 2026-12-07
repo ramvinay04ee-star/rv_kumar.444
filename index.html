@@ -53,7 +53,7 @@
 
   <div class="sound-dock" aria-label="Birthday sound controls">
     <button class="music-toggle" id="musicToggle" aria-pressed="true" title="Toggle birthday background music">♫ <span>Music on</span></button>
-    <button class="sound-option install-btn" id="installAppBtn" hidden title="Install this surprise as an app">📲 <span>Install app</span></button>
+    
   </div>
 
   <main class="app">
@@ -92,7 +92,11 @@
         <span class="orbit-emoji e4">💗</span>
       </div>
       <h1>Happy Birthday<br><span data-name>Bhabhi Ji!</span></h1>
-      <p class="lead">आज का दिन बहुत ख़ास है, क्योंकि इसी दिन दुनिया को आप जैसी प्यारी इंसान मिली थीं! ❤️🥰 ❤️</p>
+      <p class="lead">अरे हमारी प्यारी ज्योति भाभी जी! ❤️
+आज आपके लिए कुछ खास है! थोड़ा प्यार, थोड़ी शरारतें और ढेर सारी खुशियाँ लेकर आपका देवर हाज़िर है। 😜
+
+तो देर किस बात की? अपना सरप्राइज़ खोलिए! 🎁
+चलो भाभी जी, शुरू करें! 🥰</p>
       <button class="primary-btn" id="startBtn">🎁 अपना सरप्राइज़ खोलिए! ❤️ <span>→</span></button>
       <div class="countdown" id="countdown" aria-live="off">
         <div class="countdown-title" id="countdownTitle">🎂 1 जनवरी 2027 में</div>
@@ -103,7 +107,6 @@
           <div><b id="cdSecs">--</b><small>सेकंड</small></div>
         </div>
       </div>
-      <p class="tiny-note">Made with lots of love, just for you</p>
     </section>
 
     <!-- Screen 2: Birthday celebration intro (date + dancing mascot + voice + gift) -->
@@ -119,8 +122,9 @@
       <div class="birthday-feature-photo-wrap">
         <img class="birthday-feature-photo" src="assets/jyoti-special-moment.webp" alt="Jyoti Ji with her sister on a special birthday moment">
       </div>
-      <p class="intro-voice-caption" id="introVoiceCaption">Aapke liye ek chhoti si birthday tune… 🎶</p>
-      <button class="intro-voice-btn" id="playBirthdayVoice" type="button">🎵 Play birthday song again</button>
+    <p>🎂 जन्मदिन की ढेर सारी शुभकामनाएँ हमारी प्यारी भाभी जी! ❤️
+आपकी जिंदगी हमेशा खुशियों, मुस्कान और खूबसूरत पलों से भरी रहे। 🥳💐</p>
+    
       <button class="intro-gift-button" id="introGiftButton" type="button" aria-label="Open the birthday gift and continue">
         <span class="intro-gift-glow"></span>
         <span class="intro-gift-lid"></span>
@@ -128,7 +132,8 @@
         <span class="intro-gift-bow">🎀</span>
         <span class="intro-gift-spark">✦</span>
       </button>
-      <p class="intro-gift-hint">Tap the gift box to open your surprise <span>↓</span></p>
+      <p class="intro-gift-hint">🎁 चलिए भाभी जी, अब इतना इंतज़ार किस बात का… गिफ्ट खोलकर तो देखिए! 😂❤️
+देखते हैं आपके लिए क्या सरप्राइज छुपा है… ज्यादा उम्मीद मत रखिएगा! 🤣🎉 <span>↓</span></p>
     </section>
 
     <!-- New interactive browser-style surprise inspired by the reference video -->
@@ -164,7 +169,7 @@
         <span class="gift-box">🎁</span>
         <span class="gift-glow"></span>
       </button>
-      <p class="hint" id="giftHint">Tap the gift to unwrap it</p>
+      <p class="hint" id="giftHint">🎁 आगे बढ़िए भाभी जी, किस्मत आजमाइए… देखते हैं डिब्बे में खुशी है या कोई नया झटका! 😂</p>
      
     </section>
 
@@ -172,7 +177,7 @@
     <section class="screen" id="shayari">
       <div class="eyebrow">🎙️ AAPKE LIYE KUCHH MAZEDAAR SHAYARIYAN</div>
       <h2>तीन खास शायरियाँ<br><span>सिर्फ़ आपके लिए! 😂❤️</span></h2>
-      <p class="section-copy">एक-एक करके तीनों आवाज़ें सुनिए। अगली शायरी का बटन मौजूदा आवाज़ पूरी होने पर खुलेगा।</p>
+      <p class="section-copy">🎧 भाभी जी, आवाज़ थोड़ी बढ़ाइए और आराम से सुनिए... ये आपके लिए है! ❤️</p>
         <section class="reel-shayari-player" id="reelShayariPlayer" aria-label="Audio shayari player">
           <div class="reel-player-heading">
             <span>🎙️</span>
@@ -211,7 +216,7 @@
           <span class="env-body"></span>
           <span class="env-heart">💜</span>
         </button>
-        <p class="envelope-hint">Tap the envelope to open 💌</p>
+        <p class="envelope-hint">😂💌 अरे Mrs. Jyoti Ji, अब देर किस बात की? 😜 थोड़ा मुस्कुराइए और लिफाफा खोलकर तो देखिए, आखिर ऐसा क्या छुपा है इसमें! 🤭❤️</p>
       </div>
 
       <article class="letter-card hidden" id="letterCard">
@@ -261,12 +266,12 @@
       </div>
 
       <div class="cake-actions">
-        <button class="secondary-btn" id="micBtn" title="Blow into your microphone to put out candles">ज़ोर से फूँक मारें! 😂</button>
-        <button class="secondary-btn" id="wishBtn">✨ Make a wish</button>
-        <button class="primary-btn" id="cutBtn" disabled>🔪 केक काटिए भाभी जी! 🎂😂</button>
-        <button class="primary-btn hidden" id="celebrateBtn">🎉 Celebrate!</button>
+        <button class="secondary-btn" id="micBtn" title="Blow into your microphone to put out candles">अरे भाभी जी, फूँक मारिए… सिर्फ मुस्कुराने से नहीं बुझेगा! 🤣 😂</button>
+        <button class="secondary-btn" id="wishBtn">😂 विश मांगिए मैडम, शर्माइए मत!</button>
+        <button class="primary-btn" id="cutBtn" disabled>😂 भाभी जी, देर मत कीजिए… तलवार उठाइए और केक का सिर धड़ से अलग कर दीजिए! 🤣🎂</button>
+        <button class="primary-btn hidden" id="celebrateBtn">🎉 🥳 आज तो पार्टी बनती है मैडम! </button>
       </div>
-      <p class="hint" id="cakeHint">Tip: candle par tap karein ya cake par swipe karein.</p>
+      <p class="hint" id="cakeHint">😂 भाभी जी, देर मत कीजिए… तलवार उठाइए और केक का सिर धड़ से अलग कर दीजिए! 🤣🎂.</p>
     </section>
 
     <!-- New animated heart-blossom birthday garden -->
@@ -288,7 +293,8 @@
       </div>
       <h2 class="garden-message">Happy Birthday <span data-name>Bhabhi Ji!</span> 💗</h2>
       <p class="garden-caption">🌸 आपकी ज़िंदगी हज़ारों खूबसूरत पलों से महक उठे! ❤️</p>
-      <button class="primary-btn" id="gardenContinue">🎉 अब देखिए ज़बरदस्त धमाका! 😍 <span>→</span></button>
+      <button class="primary-btn" id="gardenContinue">अभी एक आखिरी सरप्राइज़ बाकी है! 💌 <span>→</span></button>
+      <p>ये सारी रोशनियाँ आपके नाम, भाभी जी! आपकी जिंदगी भी हमेशा ऐसी ही खुशियों से जगमगाती रहे। ✨❤️</p>
     </section>
 
     <!-- NEW: Wish card maker — canvas card, download / share -->
@@ -330,19 +336,24 @@
 
       <div class="finale-date-badge"><span>🎂</span> <time datetime="2027-01-01">1 January 2027 · शुक्रवार</time></div>
       <p class="next-bday" id="nextBday" aria-live="polite"></p>
+      <p>भाभी जी, पता नहीं हमारा ये छोटा-सा सरप्राइज़ आपको कितना पसंद आया, लेकिन इसे बनाते समय एक ही कोशिश थी—आपके चेहरे पर एक प्यारी-सी मुस्कान आ जाए।
+
+हमेशा खुश रहिए, खूब हँसिए और यूँ ही पूरे परिवार की रौनक बनी रहिए।
+
+आपका शरारती देवर ❤️</p>
 
       <div class="balloon-game" id="balloonGame">
-        <p class="balloon-hint" id="balloonHint">🎈🎈 छोटे-छोटे विशेज़ के लिए गुब्बारे फोड़िए! ❤️</p>
+        <p class="balloon-hint" id="balloonHint">😂🎈 भाभी जी, गुब्बारे फोड़िए और अपनी फरमाइशें बाहर निकालिए! 🤭❤️</p>
         <div class="balloons-row" id="balloonsRow">
-          <button class="balloon" data-wish="Aapki har wish poori ho! 🌟" aria-label="Pop balloon one">🎈</button>
-          <button class="balloon balloon-2" data-wish="Aapki smile kabhi kam na ho! 😊" aria-label="Pop balloon two">🎈</button>
-          <button class="balloon balloon-3" data-wish="Aapko duniya ki saari khushiyan milein! 💜" aria-label="Pop balloon three">🎈</button>
+          <button class="balloon" data-wish="🎈 आपकी हर इच्छा भगवान बिना बहस किए पूरी करें! 🤭" aria-label="Pop balloon one">🎈</button>
+          <button class="balloon balloon-2" data-wish="🎈 आपकी हँसी हमेशा गूंजती रहे और नखरे भी चलते रहें! 😜😊" aria-label="Pop balloon two">🎈</button>
+          <button class="balloon balloon-3" data-wish="🎈 आपको इतनी खुशियाँ मिलें कि देवर की पार्टी भी याद आए! 😂💜" aria-label="Pop balloon three">🎈</button>
         </div>
       </div>
 
       <div class="finale-actions">
-        <button class="secondary-btn" id="shareBtn">📤 Share this surprise</button>
-        <button class="secondary-btn" id="replayBtn">↻ Replay surprise</button>
+        <button class="secondary-btn" id="shareBtn">🤭📤 अगर सरप्राइज पसंद आया हो, तो चाहें तो अपनों के साथ शेयर भी कर सकती हैं! ❤️🎉</button>
+        <button class="secondary-btn" id="replayBtn">एक बार और हो जाए मैडम! 😜</button>
       </div>
     </section>
 

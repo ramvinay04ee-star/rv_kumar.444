@@ -169,9 +169,14 @@ LOVE YOU, DEAR BHABHI JI! ❤️🥰
   "आपके सारे सपने सच हो जाएँ! 💖"
 ],
 
-giftMessage: "आपकी ज़िंदगी हमेशा प्यार, हँसी और खूबसूरत सरप्राइज़ से भरी रहे! 💜",
+shareText: () =>
+  `🎂 हमारी प्यारी ज्योति भाभी जी को जन्मदिन की ढेर सारी शुभकामनाएँ! ❤️
 
-shareText: () => `जन्मदिन मुबारक हो प्यारी भाभी जी ${CONFIG.name}! 🎂 ${BIRTHDAY.hiShort} 💜 आपके लिए एक छोटा-सा सरप्राइज़: ${location.href}`,
+आप हमेशा हँसती-मुस्कुराती रहें, खूब खुश रहें और आपकी जिंदगी प्यार व खुशियों से भरी रहे। 🥰
+
+आपके लिए एक छोटा-सा सरप्राइज़ बनाया है। इसे जरूर देखिएगा! 💜
+
+${location.href}`,
 };
 
 /* ============================================================
@@ -362,7 +367,7 @@ function playBirthdayVoice() {
     birthdaySongAudio.currentTime = 0;
     birthdaySongAudio.play().catch(() => showToast("Birthday audio play nahi ho paaya. Dobara tap karein."));
     const caption = document.getElementById("introVoiceCaption");
-    if (caption) caption.textContent = "🎂 Happy Birthday! Aaj ka din aapke naam! ❤️";
+    if (caption) caption.textContent = "🎂 हमारी प्यारी भाभी जी, ये धुन सिर्फ आपके लिए! खूब खुश रहिए! ❤️";
   } catch {}
 }
 
@@ -408,21 +413,23 @@ let noCount = 0;
 retroNo.addEventListener("click", () => {
   noCount++;
   const messages = [
-  "पक्का ना भाभी जी? 🥺",
+  "अरे भाभी जी, पक्का ना? 🥺",
   "इतने भी क्या भाव खा रही हैं! 😂",
-  "मान जाइए ना, बस एक क्लिक! 💗",
-  "हाँ बोल दीजिए, सरप्राइज़ बड़ा प्यारा है! 🥹"
+  "देवर ने इतनी मेहनत की है, थोड़ा तो मान जाइए! 🤣",
+  "आखिरी बार पूछ रहे हैं... YES कर दीजिए ना! 💗"
 ];
   retroNo.textContent = messages[Math.min(noCount - 1, messages.length - 1)];
   retroYes.style.transform = `scale(${1 + Math.min(noCount, 5) * 0.09})`;
   retroYes.style.boxShadow = "0 10px 30px #ed4cae66";
-  document.getElementById("retroFoot").textContent = "Oops! Lagta hai YES button aur cute ho raha hai 😄";
+  document.getElementById("retroFoot").textContent =
+  "अरे वाह! YES बटन तो आपके इंतजार में और भी प्यारा हो रहा है! 😜";
   tinySound(420 + noCount * 35, .1);
 });
 retroYes.addEventListener("click", () => {
   document.getElementById("retroGiftIcon").textContent = "💝";
-  document.getElementById("retroFoot").textContent = "🥳 येय्य! सरप्राइज़ खुल गया! 🎁❤️ 🎉";
-  retroYes.textContent = "UNLOCKED! 💖";
+  document.getElementById("retroFoot").textContent =
+  "पकड़ लिया भाभी जी! अब तो सरप्राइज़ देखना ही पड़ेगा! 🥳❤️";
+  retroYes.textContent = "भाभी जी मान गईं! 💖";
   browserContinue.classList.remove("hidden");
   confetti(45);
   tinySound(820, .2);
@@ -458,7 +465,7 @@ giftButton.addEventListener("click", () => {
 
   giftButton.classList.add("opened");
   document.getElementById("giftHint").textContent =
-    "Yay! Aapke liye dher saara pyaar! 💖";
+  "अरे वाह! गिफ्ट खुल गया! इसमें हमारी तरफ से ढेर सारा प्यार छिपा है! 💖";
 
   confetti(45);
 
@@ -561,10 +568,21 @@ document.getElementById("toLetter").addEventListener("click", () => {
    Three Reel Shayari audio player (audio only; no video)
    ============================================================ */
 const shayariTracks = [
-  // text: shayari ka likha hua roop yahan daalein (optional). Khaali ho to friendly line dikhegi.
-  { title: "पहली शायरी 😂", src: "assets/shayari-1-tag-kardo.mp3", text: "" },
-  { title: "दूसरी शायरी 🎂", src: "assets/shayari-2-birthday-wishes.mp3", text: "" },
-  { title: "तीसरी शायरी 🤣", src: "assets/shayari-3-apne-us-dost.mp3", text: "" }
+  {
+    title: "पहली शायरी — हँसी वाली 😂",
+    src: "assets/shayari-1-tag-kardo.mp3",
+    text: "भाभी जी, पहली शायरी सुनिए और बताइए कि देवर की पसंद कैसी है! ❤️"
+  },
+  {
+    title: "दूसरी शायरी — जन्मदिन वाली 🎂",
+    src: "assets/shayari-2-birthday-wishes.mp3",
+    text: "अब आपके लिए जन्मदिन की खास शुभकामनाओं वाली शायरी! 🥰"
+  },
+  {
+    title: "तीसरी शायरी — मस्ती वाली 🤣",
+    src: "assets/shayari-3-apne-us-dost.mp3",
+    text: "आखिरी वाली ध्यान से सुनिएगा... इसमें थोड़ी ज्यादा शरारत हो सकती है! 😂"
+  }
 ];
 const shayariAudio = document.getElementById("shayariAudio");
 const shayariPlayBtn = document.getElementById("shayariPlay");
@@ -588,7 +606,7 @@ function updateShayariPlayer() {
   shayariPlayBtn.textContent = shayariAudio.paused ? "▶ सुनें" : "Ⅱ रोकें";
   shayariProgress.style.width = "0%";
   shayariTranscript.textContent = track.text ||
-    "🎧 वॉल्यूम बढ़ाइए और सुनिए… ये शायरी सिर्फ़ आपके लिए रिकॉर्ड की गई है! ❤️";
+    "🎧 भाभी जी, आवाज़ थोड़ी बढ़ाइए और आराम से सुनिए... ये आपके लिए है! ❤️";
 }
 
 function loadShayariTrack(index, autoplay = false) {
@@ -598,7 +616,7 @@ function loadShayariTrack(index, autoplay = false) {
   shayariAudio.src = shayariTracks[shayariIndex].src;
   shayariAudio.load();
   updateShayariPlayer();
-  shayariPlayerHint.textContent = "आवाज़ पूरी होने के बाद अगली शायरी का बटन सक्रिय होगा।";
+  shayariPlayerHint.textContent = "पहली आवाज़ पूरी सुन लीजिए, फिर अगली शायरी की बारी आएगी! ❤️";
   if (autoplay) toggleShayariPlayback();
 }
 
@@ -678,9 +696,12 @@ function blowCandle(index) {
   tinySound(420 + index * 90, .16);
   const remaining = candles.filter(c => !c.classList.contains("blown")).length;
   cakeInstruction.textContent = remaining
-    ? `शाबाश! अब ${remaining} मोमबत्ती और बुझानी है।`
-    : "वाह! अब आँखें बंद करके एक प्यारी-सी विश माँगिए। 💫";
-  cakeHint.textContent = remaining ? "हर मोमबत्ती को टैप करके बुझाइए।" : "अब “विश माँगिए” पर क्लिक कीजिए!";
+  ? `शाबाश भाभी जी! अब बस ${remaining} मोमबत्ती और बुझानी है! 😜`
+  : "वाह! अब आँखें बंद कीजिए और दिल से एक प्यारी-सी विश माँगिए! ❤️✨";
+
+cakeHint.textContent = remaining
+  ? "चलो-चलो, बाकी मोमबत्तियाँ भी बुझाइए! 😂"
+  : "विश माँगने का बटन दबाइए, भाभी जी! 🥰";
   if (remaining === 0) {
     confetti(35);
     showToast("सारी मोमबत्तियाँ बुझ गईं! अब अपनी विश माँगिए ✨");
@@ -693,10 +714,13 @@ wishBtn.addEventListener("click", () => {
   if (wishMade) return;
   wishMade = true;
   tinySound(740, .25);
-  cakeInstruction.textContent = "🥳 विश माँग ली? अब केक काटिए! 🎂❤️💜";
-  cakeHint.textContent = "Button dabayein ya cake par left-to-right swipe karein.";
+  cakeInstruction.textContent =
+  "विश माँग ली? भगवान उसे जरूर पूरा करें! अब केक काटने की बारी! 🎂❤️";
+
+cakeHint.textContent =
+  "अब केक काटिए भाभी जी... पहला टुकड़ा आपका! 🥰";
   cutBtn.disabled = false;
-  wishBtn.textContent = "💫 Wish made!";
+  wishBtn.textContent = "😜 विश सीक्रेट ही रखना!";
   wishBtn.disabled = true;
   confetti(55);
 });
@@ -707,13 +731,13 @@ function cutCake() {
   cakeCut = true;
   cakeSlice.classList.add("cut");
   tinySound(520, .2);
-  cakeInstruction.textContent = "Cake cut ho gaya! Ab celebration shuru! 🎉";
-  cakeHint.textContent = "Yay! Aapka special day bahut khoobsurat ho!";
+  cakeInstruction.textContent = "केक कट गया! अब असली जश्न शुरू करते हैं! 🎉";
+  cakeHint.textContent = "😂💃 भाभी जी, आज खूब खुशियाँ मनाइए! ❤️ अब एक छोटा-सा डांस तो बनता है, जरा ठुमके लगाकर दिखाइए! 🤭🎉";
   cutBtn.classList.add("hidden");
   wishBtn.classList.add("hidden");
   celebrateBtn.classList.remove("hidden");
   confetti(100);
-  showToast(`First slice is for you, ${CONFIG.name}! 🎂`);
+  showToast(`पहला केक का टुकड़ा आपके नाम, ${CONFIG.name}! 🎂❤️`);
 }
 
 celebrateBtn.addEventListener("click", () => {
@@ -826,13 +850,14 @@ function resetCake() {
   wishMade = false;
   cakeCut = false;
   wishBtn.disabled = false;
-  wishBtn.textContent = "✨ Make a wish";
+  wishBtn.textContent = "😂 विश मांगिए मैडम, शर्माइए मत!";
   wishBtn.classList.remove("hidden");
   cutBtn.disabled = true;
   cutBtn.classList.remove("hidden");
   celebrateBtn.classList.add("hidden");
-  cakeInstruction.textContent = "🕯️ पहले तीनों मोमबत्तियाँ बुझाइए! 😜🎂.";
-  cakeHint.textContent = "💡 मोमबत्ती पर टैप करें या केक पर स्वाइप करें! 🎂";
+  cakeInstruction.textContent = "🕯️ चलिए भाभी जी, पहले तीनों मोमबत्तियाँ बुझाइए! 😜🎂";
+  cakeHint.textContent = "टैप करके बुझाइए या माइक्रोफोन से फूँक मारिए! 😂💨";
+  showToast("भाभी जी, अब जोर से फूँक मारिए! देखते हैं कितनी ताकत है! 😂💨");
   stopMic();
 }
 
@@ -926,7 +951,7 @@ document.querySelectorAll(".balloon").forEach(b => {
     confetti(15);
     balloonsPopped++;
     if (balloonsPopped === 3) {
-      balloonHint.textContent = "🎉 Saari wishes aapke naam! Aap bahut special hain 💜";
+      balloonHint.textContent = "😂💜 आज का पूरा दिन सिर्फ आपके नाम, प्यारी भाभी जी! आपकी हर मुस्कान हमारे लिए खास है। आज खूब हँसिए, मुस्कुराइए और अपने सारे नखरे दिखाइए, क्योंकि आज आपको कोई रोकने-टोकने वाला नहीं है! 🤭🥳❤️";
       confetti(90);
     }
   });
@@ -946,7 +971,7 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
 
 document.getElementById("replayBtn").addEventListener("click", () => {
   document.getElementById("introGiftButton")?.classList.remove("opened");
-  document.getElementById("introVoiceCaption").textContent = "Aapke liye ek chhoti si birthday tune… 🎶";
+  document.getElementById("introVoiceCaption").textContent = "भाभी जी, आपके लिए एक छोटी-सी birthday tune है। सुनकर मुस्कुरा दीजिएगा... और हाँ, तारीफ करना मत भूलिएगा! 😂🎶";
   resetCake();
   resetBalloons();
   resetLetter();
