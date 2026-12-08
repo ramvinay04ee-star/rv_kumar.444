@@ -957,21 +957,31 @@ document.querySelectorAll(".balloon").forEach(b => {
   });
 });
 
-document.getElementById("shareBtn").addEventListener("click", async () => {
+document.getElementById("shareBtn")?.addEventListener("click", async () => {
   const text = CONFIG.shareText();
+
   if (navigator.share) {
     try {
       await navigator.share({ title: `Happy Birthday ${CONFIG.name}`, text, url: location.href });
       return;
-    } catch {}
+    } catch (error) {
+      // A user-cancelled native share is not a failure.
+      if (error?.name === "AbortError") return;
+      console.warn("Native sharing failed; opening WhatsApp fallback.", error);
+    }
   }
-  const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
-  window.open(wa, "_blank");
+
+  const shareMessage = `${text}\n${location.href}`;
+  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
 
-document.getElementById("replayBtn").addEventListener("click", () => {
+document.getElementById("replayBtn")?.addEventListener("click", () => {
   document.getElementById("introGiftButton")?.classList.remove("opened");
-  document.getElementById("introVoiceCaption").textContent = "भाभी जी, आपके लिए एक छोटी-सी birthday tune है। सुनकर मुस्कुरा दीजिएगा... और हाँ, तारीफ करना मत भूलिएगा! 😂🎶";
+  const introCaption = document.getElementById("introVoiceCaption");
+  if (introCaption) {
+    introCaption.textContent = "भाभी जी, आपके लिए एक छोटी-सी birthday tune है। सुनकर मुस्कुरा दीजिएगा... और हाँ, तारीफ करना मत भूलिएगा! 😂🎶";
+  }
   resetCake();
   resetBalloons();
   resetLetter();

@@ -54,3 +54,15 @@ BUGS FIXED (were in P1)
 EXISTING (unchanged) AUDIO NOTES
   Music/effects/birthday-audio toggles, one tap on "अपना सरप्राइज़ खोलिए" unlocks audio
   on mobile. Hind Ke Sitara loops on the browser + finale screens; letter/shayari stay calm.
+
+
+MAINTENANCE UPDATE (v6)
+  * Fixed the finale Replay button: it referenced an intro caption element that is
+    not present in the page. The reset now checks that optional element first, so
+    the replay flow can continue without a JavaScript error.
+  * Improved the Share button fallback: native share is used when available;
+    otherwise WhatsApp opens with both the birthday message and page URL.
+    Cancelling the native share no longer unexpectedly opens WhatsApp.
+  * Bumped the service-worker cache version to birthday-p2-v6.
+  * Removed the bundled .git history from this delivery archive; website features
+    and the existing file layout/assets are retained.

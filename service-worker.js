@@ -4,7 +4,7 @@
    - Images/audio: cache-first, so the surprise works fully offline after the first visit.
    - Range requests are answered from cache: iOS Safari asks for audio in byte-ranges and
      breaks if a service worker returns a plain 200 for them. */
-const VERSION = 'birthday-p2-v5';
+const VERSION = 'birthday-p2-v7';
 const CORE_CACHE = `${VERSION}-core`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 
@@ -69,7 +69,8 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-  const fontHost = url.hostname.endsWith('googleapis.com') || url.hostname.endsWith('gstatic.com');
+  // Only allow the two exact Google font hosts used by this site; do not trust lookalike domains.
+  const fontHost = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
   if (!sameOrigin && !fontHost) return;
 
   // Page navigations: network first, then any cached copy (?name=… variants included), then offline page.
